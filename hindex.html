@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Harini ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe6eb, #ffb3c6);
+  overflow: hidden;
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.active {
+  display: flex;
+}
+
+h1 { color: #e6005c; }
+p { font-size: 18px; }
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 15px;
+}
+
+.primary {
+  background: #ff4d79;
+  color: white;
+}
+
+.secondary {
+  background: #555;
+  color: white;
+  position: absolute;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+img {
+  width: 240px;
+  border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <div>
+    <h1>Hey Harini ❤️</h1>
+    <p>I made something just for you</p>
+    <button class="primary" onclick="go(2)">Next ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <div>
+    <h1>Just one rule 😌</h1>
+    <p>You must go till the end</p>
+    <button class="primary" onclick="go(3)">Okay 😄</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <div>
+    <h1>Quick fact 💭</h1>
+    <p>You make things better without trying</p>
+    <button class="primary" onclick="go(4)">Aww 🥺</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <div>
+    <h1>Be honest 😏</h1>
+    <p>You smiled reading this, didn’t you?</p>
+    <button class="primary" onclick="go(5)">Maybe 😌</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <div>
+    <h1>Harini 💖</h1>
+    <p>You’re rare. And special.</p>
+    <button class="primary" onclick="go(6)">Continue 💌</button>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+  <div>
+    <h1>Almost there 👀</h1>
+    <p>One important question coming up</p>
+    <button class="primary" onclick="go(7)">I’m ready 😳</button>
+  </div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="p7">
+  <div>
+    <h1>Harini, will you be my Valentine? ❤️</h1>
+    <button class="primary" id="yes">Yes 😍</button>
+    <button class="secondary" id="no">No 😈</button>
+  </div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page" id="p8">
+  <div>
+    <h1>No escape 😈</h1>
+    <p>The answer is already decided</p>
+    <button class="primary" onclick="go(9)">Okay okay 😄</button>
+  </div>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page" id="p9">
+  <div>
+    <h1>Best Choice Ever 💘</h1>
+    <img src="https://media.giphy.com/media/I0MYt5jPR6QX5pnqM/giphy.gif">
+    <button class="primary" onclick="go(10)">Final ❤️</button>
+  </div>
+</div>
+
+<!-- PAGE 10 -->
+<div class="page" id="p10">
+  <div>
+    <h1>Happy Valentine’s Day, Harini ❤️</h1>
+    <p>This was made only for you 😌</p>
+  </div>
+</div>
+
+<script>
+const music = document.getElementById("music");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+function go(n) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("p" + n).classList.add("active");
+}
+
+/* Evil No button */
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+});
+
+/* Yes click */
+yesBtn.addEventListener("click", () => {
+  go(8);
+  music.play();
+});
+
+/* Hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
